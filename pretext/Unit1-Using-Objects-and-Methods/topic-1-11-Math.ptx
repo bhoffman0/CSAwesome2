@@ -394,37 +394,68 @@ public class DistanceCalculator
     {
         System.out.println("distance(13.5, 26.2) = " + distance(13.5, 26.2));
         System.out.println("distance(26.2, 13.5) = " + distance(26.2, 13.5));
-        System.out.println(distance(13.5, 26.2) == distance(13.5, 26.2));
+        System.out.println(distance(13.5, 26.2) == distance(26.2,13.5));
     }
 }
         </code>
         <tests>
 import static org.junit.Assert.*;
-
 import org.junit.*;
-
 import java.io.*;
 
-public class RunestoneTests extends CodeTestHelper
-{
-    @Test
-    public void test1()
-    {
-         Object[] args = {10.5, 20.6};
-         String output = getMethodOutput("distance", args);
-         String expect = "10.1";
-         boolean passed = getResults(expect, output, "distance(10.5, 20.6)");
-         assertTrue(passed);
+public class RunestoneTests extends CodeTestHelper {
+  @Test
+  public void test1() {
+    String expect = "Math.abs(";
+    String result = "none";
+
+    boolean passed = false;
+
+    try {
+      String code = getCode();
+      String[] lines = code.split("\n");
+
+      for (String line: lines) {
+        if (line.contains(expect)) {
+          result = line.trim();
+          passed = true;
+        }
+      }
+
+    } catch (Exception e) {
+      result = "error";
+      passed = false;
     }
-    @Test
-    public void test2()
-    {
-         Object[] args = { -5.0, 2.4 };
-         String output = getMethodOutput("distance", args);
-         String expect = "7.4";
-         boolean passed = getResults(expect, output, "distance(-5.0, 2.4)");
-         assertTrue(passed);
+
+    getResults("" + expect + "...)", "" + result, "used Math.abs(...)", passed);
+    assertTrue(passed);
+
+  }
+
+  @Test
+  public void test2() {
+    double x1 = (int) (Math.random() * 500) / 10.0;
+    double x2 = (int) (Math.random() * 500) / 10.0;
+    double dist = Math.abs(x1-x2);
+
+    String expect = "distance(" + x1 + ", "+ x2 +") = " + String.format("%.2f",dist) + "\ndistance(" + x2 + ", "+ x1 +") = " + String.format("%.2f",dist) + "\ntrue";
+    String actual = "";
+    boolean passed = false;
+    
+    try {
+      double result1 = DistanceCalculator.distance(x1, x2);
+      double result2 = DistanceCalculator.distance(x2, x1);
+      passed = Math.abs(result1 - dist) &lt; 0.05 &amp;&amp; Math.abs(result2 - dist) &lt; 0.05;
+      boolean compare = result1 == result2;
+      actual = "distance(" + x1 + ", "+ x2 +") = " + String.format("%.2f",result1) + "\ndistance(" + x2 + ", "+ x1 +") = " + String.format("%.2f",result2) + "\n" + compare;
+    } catch (Exception e) {
+      actual = "error";
+      passed = false;
     }
+    
+    getResults("" + expect, actual, "Checking calculations for random values", passed);
+    assertTrue(passed);
+  }
 }
         </tests>
       </program>
