@@ -847,7 +847,7 @@ public class RunestoneTests extends CodeTestHelper {
 
             String output = getMethodOutputWithInput("main", input);
 
-            String[] lines = output.split("[:?\\n]");
+            String[] lines = output.split("\\n");
 
             for (String line : lines) {
                 if (line.toLowerCase().contains(expect.toLowerCase())) {
