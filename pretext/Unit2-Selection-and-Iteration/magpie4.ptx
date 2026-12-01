@@ -217,9 +217,9 @@ public class Magpie4
      */
     private int findKeyword(String statement, String goal, int startPos)
     {
-        String phrase = statement.trim();
+        String phrase = statement.trim().toLowerCase();
         //  The only change to incorporate the startPos is in the line below
-        int psn = phrase.toLowerCase().indexOf(goal.toLowerCase(), startPos);
+        int psn = phrase.indexOf(goal.toLowerCase(), startPos);
 
         //  Refinement--make sure the goal isn't part of a word
         while (psn &gt;= 0)
@@ -228,15 +228,13 @@ public class Magpie4
             String before = " ", after = " ";
             if (psn &gt; 0)
             {
-                before = phrase.substring(psn - 1, psn).toLowerCase();
+                before = phrase.substring(psn - 1, psn);
             }
             if (psn + goal.length() &lt; phrase.length())
             {
                 after =
-                        phrase.substring(
-                                        psn + goal.length(),
-                                        psn + goal.length() + 1)
-                                .toLowerCase();
+                        phrase.substring(psn + goal.length(),
+                                        psn + goal.length() + 1);
             }
 
             //  If before and after aren't letters, we've found the word

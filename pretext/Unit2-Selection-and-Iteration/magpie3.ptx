@@ -164,10 +164,10 @@ System.out.println("sample.indexOf(\"slow\") = " + notFoundPsn);
 private int findKeyword(String statement, String goal,
         int startPos)
 {
-   String phrase = statement.trim();
+   String phrase = statement.trim().toLowerCase();
    // The only change to incorporate the startPos is in
    // the line below
-   int psn = phrase.toLowerCase().indexOf(goal.toLowerCase(),
+   int psn = phrase.indexOf(goal.toLowerCase(),
                                           startPos);
 
    // Refinement--make sure the goal isn't part of a word
@@ -178,14 +178,13 @@ private int findKeyword(String statement, String goal,
       String before = " ", after = " ";
       if (psn &gt; 0)
       {
-         before = phrase.substring(psn - 1, psn).toLowerCase();
+         before = phrase.substring(psn - 1, psn);
       }
       if (psn + goal.length() &lt; phrase.length())
       {
          after = phrase.substring(
                   psn + goal.length(),
-                  psn + goal.length() + 1)
-                  .toLowerCase();
+                  psn + goal.length() + 1);
       }
 
       /* determine the values of psn, before, and after at this point */
@@ -202,7 +201,7 @@ private int findKeyword(String statement, String goal,
 
       // The last position didn't work, so let's find
       // the next, if there is one.
-      psn = phrase.indexOf(goal.toLowerCase(),psn + 1);
+      psn = phrase.indexOf(goal.toLowerCase(), psn + 1);
 
    }
 
@@ -323,10 +322,10 @@ public class Magpie3
      */
     private int findKeyword(String statement, String goal, int startPos)
     {
-        String phrase = statement.trim();
+        String phrase = statement.trim().toLowerCase();
         // The only change to incorporate the startPos is in
         // the line below
-        int psn = phrase.toLowerCase().indexOf(goal.toLowerCase(), startPos);
+        int psn = phrase.indexOf(goal.toLowerCase(), startPos);
 
         // Refinement--make sure the goal isn't part of a
         // word
@@ -337,15 +336,13 @@ public class Magpie3
             String before = " ", after = " ";
             if (psn &gt; 0)
             {
-                before = phrase.substring(psn - 1, psn).toLowerCase();
+                before = phrase.substring(psn - 1, psn);
             }
             if (psn + goal.length() &lt; phrase.length())
             {
                 after =
-                        phrase.substring(
-                                        psn + goal.length(),
-                                        psn + goal.length() + 1)
-                                .toLowerCase();
+                        phrase.substring(psn + goal.length(),
+                                        psn + goal.length() + 1);
             }
 
             /* determine the values of psn, before, and after at this point */
@@ -363,6 +360,7 @@ public class Magpie3
 
             // The last position didn't work, so let's find
             // the next, if there is one.
+
             psn = phrase.indexOf(goal.toLowerCase(), psn + 1);
         }
 
@@ -421,7 +419,8 @@ public class Magpie3
     {
         Magpie3 maggie = new Magpie3();
 
-        maggie.findKeyword("yesterday is today's day before.", "day", 0);
+        int psn = maggie.findKeyword("yesterday is today's day before.", "day");
+        System.out.println("Found day at position: " + psn);  
     }
 }
         </code>
