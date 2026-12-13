@@ -917,7 +917,7 @@ class Dog
             <p>The same method signature.</p>
           </statement>
           <feedback id="apq-5-3-overriding-1-b">
-            <p>The lesson requires the same name, parameter types, and return type.</p>
+            <p>The lesson requires the same name and parameter types, and the same return type or a subclass of it.</p>
           </feedback>
         </choice>
         <choice>

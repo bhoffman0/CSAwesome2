@@ -944,10 +944,10 @@ class Item
         </choice>
         <choice>
           <statement id="apq-5-5-hierarchies-1-c">
-            <p>Object s = new int[4];</p>
+            <p>Shape s = new String("box");</p>
           </statement>
           <feedback id="apq-5-5-hierarchies-1-c">
-            <p>An array creation is not the hierarchy example.</p>
+            <p>String is not a subclass of Shape, so a Shape reference cannot refer to it.</p>
           </feedback>
         </choice>
         <choice>
