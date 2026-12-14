@@ -1394,80 +1394,86 @@ public class RunestoneTests extends CodeTestHelper
     <title>AP Practice</title>
     <activity label="apq-1-11-Math-1">
       <statement>
-        <p>Consider the following expression.</p>
-        <p>Which values can (int) (Math.random() * 10) produce?</p>
+        <p>Which of the following expressions produces a random integer from 5 to 12, inclusive?</p>
       </statement>
       <choices randomize="yes">
-        <choice>
+        <choice correct="yes">
           <statement id="apq-1-11-Math-1-a">
-            <p>Every integer from 1 through 10</p>
+            <p><c>(int) (Math.random() * 8) + 5</c></p>
           </statement>
           <feedback id="apq-1-11-Math-1-a">
-            <p>Multiplying by 10 and casting does not start at 1 or include 10.</p>
+            <p><c>Math.random() * 8</c> is at least 0 and less than 8, so the cast gives 0 through 7. Adding 5 gives 5 through 12.</p>
           </feedback>
         </choice>
-        <choice correct="yes">
+        <choice>
           <statement id="apq-1-11-Math-1-b">
-            <p>Every integer from 0 through 9</p>
+            <p><c>(int) (Math.random() * 12) + 5</c></p>
           </statement>
           <feedback id="apq-1-11-Math-1-b">
-            <p>Math.random() is from 0 inclusive to 1 exclusive, so the cast stops at 9.</p>
+            <p>The cast gives 0 through 11, so after adding 5 the largest value is 16.</p>
           </feedback>
         </choice>
         <choice>
           <statement id="apq-1-11-Math-1-c">
-            <p>Every integer from 0 through 10</p>
+            <p><c>(int) (Math.random() * 7) + 5</c></p>
           </statement>
           <feedback id="apq-1-11-Math-1-c">
-            <p>The result of Math.random() is never 1, so 10 is not produced.</p>
+            <p>The cast gives 0 through 6, so 12 is never produced.</p>
           </feedback>
         </choice>
         <choice>
           <statement id="apq-1-11-Math-1-d">
-            <p>Every real number from 0 up to but not including 10</p>
+            <p><c>(int) (Math.random() * 5) + 12</c></p>
           </statement>
           <feedback id="apq-1-11-Math-1-d">
-            <p>The (int) cast removes the fraction.</p>
+            <p>This produces 12 through 16. The multiplier is how many values are wanted, and the number added is the smallest value.</p>
           </feedback>
         </choice>
       </choices>
     </activity>
     <activity label="apq-1-11-Math-2">
       <statement>
-        <p>Consider the following expression.</p>
-        <p>What does Math.pow(2, 3) return?</p>
+        <p>Consider the following code segment.</p>
+        <program language="java">
+          <code>
+int a = 3;
+int b = (int) Math.pow(a, 2) + Math.abs(-4);
+System.out.println(b);
+          </code>
+        </program>
+        <p>What is printed as a result of executing the code segment?</p>
       </statement>
       <choices randomize="yes">
         <choice>
           <statement id="apq-1-11-Math-2-a">
-            <p>6</p>
+            <p>5</p>
           </statement>
           <feedback id="apq-1-11-Math-2-a">
-            <p>pow raises 2 to the third power. It does not multiply 2 by 3.</p>
+            <p><c>Math.abs(-4)</c> is 4, not -4, so the sum is not 9 + (-4).</p>
           </feedback>
         </choice>
         <choice>
           <statement id="apq-1-11-Math-2-b">
-            <p>8</p>
+            <p>10</p>
           </statement>
           <feedback id="apq-1-11-Math-2-b">
-            <p>The numeric result is 8, but Math.pow returns a double.</p>
+            <p><c>Math.pow(a, 2)</c> raises a to the power 2, which is 9. It does not multiply a by 2.</p>
           </feedback>
         </choice>
         <choice correct="yes">
           <statement id="apq-1-11-Math-2-c">
-            <p>8.0</p>
+            <p>13</p>
           </statement>
           <feedback id="apq-1-11-Math-2-c">
-            <p>Math.pow takes two doubles and returns the double 8.0.</p>
+            <p><c>Math.pow(a, 2)</c> is 9.0, the cast makes it the int 9, and <c>Math.abs(-4)</c> is 4. The sum is the int 13.</p>
           </feedback>
         </choice>
         <choice>
           <statement id="apq-1-11-Math-2-d">
-            <p>9</p>
+            <p>13.0</p>
           </statement>
           <feedback id="apq-1-11-Math-2-d">
-            <p>2 to the third power is 8, not 3 squared.</p>
+            <p><c>Math.pow</c> returns a double, but the cast to <c>int</c> happens before the addition, so b holds an int and prints without a decimal point.</p>
           </feedback>
         </choice>
       </choices>
