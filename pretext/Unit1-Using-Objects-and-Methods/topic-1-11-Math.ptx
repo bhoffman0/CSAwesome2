@@ -13,7 +13,7 @@
     <p>
       Games would be boring if the same thing happened each time you played the
       game. Random numbers can be used in games to generate different outcomes
-      each time the game is played. In Java, the <c>Math.random()</c> method to
+      each time the game is played. In Java, the <c>Math.random()</c> method
       is used to generate a random number.
     </p>
 
@@ -1390,4 +1390,94 @@ public class RunestoneTests extends CodeTestHelper
       </ul>
     </p>
   </subsection>
+  <subsection xml:id="ap-practice-1-11-Math">
+    <title>AP Practice</title>
+    <activity label="apq-1-11-Math-1">
+      <statement>
+        <p>Which of the following expressions produces a random integer from 5 to 12, inclusive?</p>
+      </statement>
+      <choices randomize="yes">
+        <choice correct="yes">
+          <statement id="apq-1-11-Math-1-a">
+            <p><c>(int) (Math.random() * 8) + 5</c></p>
+          </statement>
+          <feedback id="apq-1-11-Math-1-a">
+            <p><c>Math.random() * 8</c> is at least 0 and less than 8, so the cast gives 0 through 7. Adding 5 gives 5 through 12.</p>
+          </feedback>
+        </choice>
+        <choice>
+          <statement id="apq-1-11-Math-1-b">
+            <p><c>(int) (Math.random() * 12) + 5</c></p>
+          </statement>
+          <feedback id="apq-1-11-Math-1-b">
+            <p>The cast gives 0 through 11, so after adding 5 the largest value is 16.</p>
+          </feedback>
+        </choice>
+        <choice>
+          <statement id="apq-1-11-Math-1-c">
+            <p><c>(int) (Math.random() * 7) + 5</c></p>
+          </statement>
+          <feedback id="apq-1-11-Math-1-c">
+            <p>The cast gives 0 through 6, so 12 is never produced.</p>
+          </feedback>
+        </choice>
+        <choice>
+          <statement id="apq-1-11-Math-1-d">
+            <p><c>(int) (Math.random() * 5) + 12</c></p>
+          </statement>
+          <feedback id="apq-1-11-Math-1-d">
+            <p>This produces 12 through 16. The multiplier is how many values are wanted, and the number added is the smallest value.</p>
+          </feedback>
+        </choice>
+      </choices>
+    </activity>
+    <activity label="apq-1-11-Math-2">
+      <statement>
+        <p>Consider the following code segment.</p>
+        <program language="java">
+          <code>
+int a = 3;
+int b = (int) Math.pow(a, 2) + Math.abs(-4);
+System.out.println(b);
+          </code>
+        </program>
+        <p>What is printed as a result of executing the code segment?</p>
+      </statement>
+      <choices randomize="yes">
+        <choice>
+          <statement id="apq-1-11-Math-2-a">
+            <p>5</p>
+          </statement>
+          <feedback id="apq-1-11-Math-2-a">
+            <p><c>Math.abs(-4)</c> is 4, not -4, so the sum is not 9 + (-4).</p>
+          </feedback>
+        </choice>
+        <choice>
+          <statement id="apq-1-11-Math-2-b">
+            <p>10</p>
+          </statement>
+          <feedback id="apq-1-11-Math-2-b">
+            <p><c>Math.pow(a, 2)</c> raises a to the power 2, which is 9. It does not multiply a by 2.</p>
+          </feedback>
+        </choice>
+        <choice correct="yes">
+          <statement id="apq-1-11-Math-2-c">
+            <p>13</p>
+          </statement>
+          <feedback id="apq-1-11-Math-2-c">
+            <p><c>Math.pow(a, 2)</c> is 9.0, the cast makes it the int 9, and <c>Math.abs(-4)</c> is 4. The sum is the int 13.</p>
+          </feedback>
+        </choice>
+        <choice>
+          <statement id="apq-1-11-Math-2-d">
+            <p>13.0</p>
+          </statement>
+          <feedback id="apq-1-11-Math-2-d">
+            <p><c>Math.pow</c> returns a double, but the cast to <c>int</c> happens before the addition, so b holds an int and prints without a decimal point.</p>
+          </feedback>
+        </choice>
+      </choices>
+    </activity>
+  </subsection>
+
 </section>

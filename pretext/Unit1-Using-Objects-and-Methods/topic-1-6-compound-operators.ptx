@@ -516,6 +516,105 @@ z--;
     </p>
   </subsection>
 
+  <subsection xml:id="ap-practice-1-6-compound-operators">
+    <title>AP Practice</title>
+    <activity label="apq-1-6-compound-operators-1">
+      <statement>
+        <p>Consider the following code segment.</p>
+        <program language="java">
+          <code>
+int x = 4;
+x += 3;
+x *= 2;
+System.out.println(x);
+          </code>
+        </program>
+        <p>What is printed as a result of executing the code segment?</p>
+      </statement>
+      <choices randomize="yes">
+        <choice>
+          <statement id="apq-1-6-compound-operators-1-a">
+            <p>7</p>
+          </statement>
+          <feedback id="apq-1-6-compound-operators-1-a">
+            <p>7 is the value after <c>x += 3</c>. The next statement, <c>x *= 2</c>, changes it again.</p>
+          </feedback>
+        </choice>
+        <choice>
+          <statement id="apq-1-6-compound-operators-1-b">
+            <p>8</p>
+          </statement>
+          <feedback id="apq-1-6-compound-operators-1-b">
+            <p><c>x *= 2</c> doubles the value x holds at that point, which is 7, not the starting value 4.</p>
+          </feedback>
+        </choice>
+        <choice>
+          <statement id="apq-1-6-compound-operators-1-c">
+            <p>11</p>
+          </statement>
+          <feedback id="apq-1-6-compound-operators-1-c">
+            <p>That order of operations would give 11. The statements run from top to bottom, so <c>x += 3</c> happens first.</p>
+          </feedback>
+        </choice>
+        <choice correct="yes">
+          <statement id="apq-1-6-compound-operators-1-d">
+            <p>14</p>
+          </statement>
+          <feedback id="apq-1-6-compound-operators-1-d">
+            <p><c>x += 3</c> makes x 7, and <c>x *= 2</c> makes it 14.</p>
+          </feedback>
+        </choice>
+      </choices>
+    </activity>
+    <activity label="apq-1-6-compound-operators-2">
+      <statement>
+        <p>The following code segment is intended to replace <c>n</c> with its tens digit. For example, when <c>n</c> is 482, the code segment should leave <c>n</c> equal to 8.</p>
+        <program language="java">
+          <code>
+int n = 482;
+/* missing code */
+System.out.println(n);
+          </code>
+        </program>
+        <p>Which of the following can replace <c>/* missing code */</c> so that the code segment works as intended?</p>
+      </statement>
+      <choices randomize="yes">
+        <choice>
+          <statement id="apq-1-6-compound-operators-2-a">
+            <p><c>n %= 10; n /= 10;</c></p>
+          </statement>
+          <feedback id="apq-1-6-compound-operators-2-a">
+            <p><c>n %= 10</c> leaves 2, and <c>2 / 10</c> is 0 because integer division drops the remainder.</p>
+          </feedback>
+        </choice>
+        <choice correct="yes">
+          <statement id="apq-1-6-compound-operators-2-b">
+            <p><c>n /= 10; n %= 10;</c></p>
+          </statement>
+          <feedback id="apq-1-6-compound-operators-2-b">
+            <p><c>n /= 10</c> leaves 48, and <c>48 % 10</c> is 8.</p>
+          </feedback>
+        </choice>
+        <choice>
+          <statement id="apq-1-6-compound-operators-2-c">
+            <p><c>n %= 100;</c></p>
+          </statement>
+          <feedback id="apq-1-6-compound-operators-2-c">
+            <p><c>n %= 100</c> leaves the last two digits, 82.</p>
+          </feedback>
+        </choice>
+        <choice>
+          <statement id="apq-1-6-compound-operators-2-d">
+            <p><c>n /= 100;</c></p>
+          </statement>
+          <feedback id="apq-1-6-compound-operators-2-d">
+            <p><c>n /= 100</c> leaves the hundreds digit, 4.</p>
+          </feedback>
+        </choice>
+      </choices>
+    </activity>
+  </subsection>
+
   <subsection xml:id="review-practice-for-unit-1A">
     <title>Review/Practice for Unit 1 Part A</title>
     <p>
