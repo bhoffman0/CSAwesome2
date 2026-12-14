@@ -620,4 +620,113 @@ public class RunestoneTests extends CodeTestHelper
       in the Practice and Summary section of this unit.
     </p>
   </subsection>
+  <subsection xml:id="ap-practice-2-10-strings-loops">
+    <title>AP Practice</title>
+    <activity label="apq-2-10-strings-loops-1">
+      <statement>
+        <p>Consider the following code segment.</p>
+        <program language="java">
+          <code>
+String s = "cat";
+String rev = "";
+for (int i = s.length() - 1; i >= 0; i--)
+    rev += s.substring(i, i + 1);
+System.out.println(rev);
+          </code>
+        </program>
+        <p>What is printed as a result of executing the code segment?</p>
+      </statement>
+      <choices randomize="yes">
+        <choice>
+          <statement id="apq-2-10-strings-loops-1-a">
+            <p>t</p>
+          </statement>
+          <feedback id="apq-2-10-strings-loops-1-a">
+            <p>The loop keeps going until i is -1, so every character is added to rev.</p>
+          </feedback>
+        </choice>
+        <choice>
+          <statement id="apq-2-10-strings-loops-1-b">
+            <p>ta</p>
+          </statement>
+          <feedback id="apq-2-10-strings-loops-1-b">
+            <p>The test <c>i >= 0</c> includes index 0, so the <c>c</c> is added as well.</p>
+          </feedback>
+        </choice>
+        <choice>
+          <statement id="apq-2-10-strings-loops-1-c">
+            <p>cat</p>
+          </statement>
+          <feedback id="apq-2-10-strings-loops-1-c">
+            <p>The loop starts at the last index and moves toward 0, so the characters are added in reverse order.</p>
+          </feedback>
+        </choice>
+        <choice correct="yes">
+          <statement id="apq-2-10-strings-loops-1-d">
+            <p>tac</p>
+          </statement>
+          <feedback id="apq-2-10-strings-loops-1-d">
+            <p>i takes the values 2, 1 and 0, so rev gains <c>t</c>, then <c>a</c>, then <c>c</c>.</p>
+          </feedback>
+        </choice>
+      </choices>
+    </activity>
+    <activity label="apq-2-10-strings-loops-2">
+      <statement>
+        <p>Consider the following method, which is intended to return the number of times the letter <c>a</c> appears in the String <c>word</c>.</p>
+        <program language="java">
+          <code>
+public static int countA(String word)
+{
+    int count = 0;
+    for (int i = 0; i &lt; word.length(); i++)
+    {
+        if (/* missing condition */)
+        {
+            count++;
+        }
+    }
+    return count;
+}
+          </code>
+        </program>
+        <p>Which of the following can replace <c>/* missing condition */</c> so that the method works as intended?</p>
+      </statement>
+      <choices randomize="yes">
+        <choice correct="yes">
+          <statement id="apq-2-10-strings-loops-2-a">
+            <p><c>word.substring(i, i + 1).equals("a")</c></p>
+          </statement>
+          <feedback id="apq-2-10-strings-loops-2-a">
+            <p><c>substring(i, i + 1)</c> is the one-character String at index i, and <c>equals</c> compares its contents with <c>a</c>.</p>
+          </feedback>
+        </choice>
+        <choice>
+          <statement id="apq-2-10-strings-loops-2-b">
+            <p><c>word.substring(i, i + 1) == "a"</c></p>
+          </statement>
+          <feedback id="apq-2-10-strings-loops-2-b">
+            <p>The <c>==</c> operator compares references, not contents, so it should not be used to compare Strings.</p>
+          </feedback>
+        </choice>
+        <choice>
+          <statement id="apq-2-10-strings-loops-2-c">
+            <p><c>word.substring(i, i).equals("a")</c></p>
+          </statement>
+          <feedback id="apq-2-10-strings-loops-2-c">
+            <p>The end index is exclusive, so <c>substring(i, i)</c> is the empty String and is never equal to <c>a</c>.</p>
+          </feedback>
+        </choice>
+        <choice>
+          <statement id="apq-2-10-strings-loops-2-d">
+            <p><c>word.substring(i).equals("a")</c></p>
+          </statement>
+          <feedback id="apq-2-10-strings-loops-2-d">
+            <p><c>substring(i)</c> returns everything from index i to the end, so this is true only when <c>a</c> is the whole remainder of the String.</p>
+          </feedback>
+        </choice>
+      </choices>
+    </activity>
+  </subsection>
+
 </section>
