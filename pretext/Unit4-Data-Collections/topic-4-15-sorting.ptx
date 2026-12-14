@@ -718,4 +718,127 @@ public static void insertionSort(int[] elements)
       Exercises</url>.
     </p>
   </subsection>
+  <subsection xml:id="ap-practice-4-15-sorting">
+    <title>AP Practice</title>
+    <activity label="apq-4-15-sorting-1">
+      <statement>
+        <p>Consider the following method.</p>
+        <program language="java">
+          <code>
+public static void selectionSort(int[] arr)
+{
+    for (int j = 0; j &lt; arr.length - 1; j++)
+    {
+        int minIndex = j;
+        for (int k = j + 1; k &lt; arr.length; k++)
+        {
+            if (arr[k] &lt; arr[minIndex])
+            {
+                minIndex = k;
+            }
+        }
+        int temp = arr[j];
+        arr[j] = arr[minIndex];
+        arr[minIndex] = temp;
+    }
+}
+          </code>
+        </program>
+        <p>The array <c>{7, 5, 3, 8, 1}</c> is passed to <c>selectionSort</c>. What are the contents of the array after the outer loop has completed two iterations, for j equal to 0 and j equal to 1?</p>
+      </statement>
+      <choices randomize="yes">
+        <choice>
+          <statement id="apq-4-15-sorting-1-a">
+            <p><c>{1, 3, 5, 7, 8}</c></p>
+          </statement>
+          <feedback id="apq-4-15-sorting-1-a">
+            <p>That is the fully sorted array. Two passes of a selection sort put only the two smallest values in place.</p>
+          </feedback>
+        </choice>
+        <choice correct="yes">
+          <statement id="apq-4-15-sorting-1-b">
+            <p><c>{1, 3, 5, 8, 7}</c></p>
+          </statement>
+          <feedback id="apq-4-15-sorting-1-b">
+            <p>The first pass swaps the minimum, 1, into index 0, which gives <c>{1, 5, 3, 8, 7}</c>. The second pass finds 3 as the minimum of the rest and swaps it into index 1.</p>
+          </feedback>
+        </choice>
+        <choice>
+          <statement id="apq-4-15-sorting-1-c">
+            <p><c>{1, 5, 3, 8, 7}</c></p>
+          </statement>
+          <feedback id="apq-4-15-sorting-1-c">
+            <p>That is the array after only one pass.</p>
+          </feedback>
+        </choice>
+        <choice>
+          <statement id="apq-4-15-sorting-1-d">
+            <p><c>{3, 5, 7, 8, 1}</c></p>
+          </statement>
+          <feedback id="apq-4-15-sorting-1-d">
+            <p>That is what an insertion sort leaves after two passes. A selection sort puts the smallest remaining value at index j on each pass.</p>
+          </feedback>
+        </choice>
+      </choices>
+    </activity>
+    <activity label="apq-4-15-sorting-2">
+      <statement>
+        <p>Consider the following method, which is intended to sort <c>arr</c> into ascending order using an insertion sort.</p>
+        <program language="java">
+          <code>
+public static void insertionSort(int[] arr)
+{
+    for (int i = 1; i &lt; arr.length; i++)
+    {
+        int key = arr[i];
+        int j = i - 1;
+        while (j >= 0 &amp;&amp; arr[j] > key)
+        {
+            /* missing code */
+            j--;
+        }
+        arr[j + 1] = key;
+    }
+}
+          </code>
+        </program>
+        <p>Which of the following can replace <c>/* missing code */</c> so that the method works as intended?</p>
+      </statement>
+      <choices randomize="yes">
+        <choice correct="yes">
+          <statement id="apq-4-15-sorting-2-a">
+            <p><c>arr[j + 1] = arr[j];</c></p>
+          </statement>
+          <feedback id="apq-4-15-sorting-2-a">
+            <p>Each element larger than key moves one position to the right, which opens a gap. After the loop, <c>arr[j + 1] = key</c> puts the saved value into the gap.</p>
+          </feedback>
+        </choice>
+        <choice>
+          <statement id="apq-4-15-sorting-2-b">
+            <p><c>arr[j] = arr[j + 1];</c></p>
+          </statement>
+          <feedback id="apq-4-15-sorting-2-b">
+            <p>This copies the element on the right over the larger element, which is the wrong direction, and the larger value is lost.</p>
+          </feedback>
+        </choice>
+        <choice>
+          <statement id="apq-4-15-sorting-2-c">
+            <p><c>arr[j + 1] = key;</c></p>
+          </statement>
+          <feedback id="apq-4-15-sorting-2-c">
+            <p>Writing key inside the loop overwrites the larger element before it has been shifted, so values are lost.</p>
+          </feedback>
+        </choice>
+        <choice>
+          <statement id="apq-4-15-sorting-2-d">
+            <p><c>arr[i] = arr[j];</c></p>
+          </statement>
+          <feedback id="apq-4-15-sorting-2-d">
+            <p>This always writes to index i, so the larger values do not shift one position at a time. For <c>{7, 5, 3, 8, 1}</c> it produces <c>{1, 7, 5, 8, 3}</c>.</p>
+          </feedback>
+        </choice>
+      </choices>
+    </activity>
+  </subsection>
+
 </section>

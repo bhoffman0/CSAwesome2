@@ -1768,6 +1768,112 @@ public class ReverseTest
     </activity>
   </subsection>
 
+  <subsection xml:id="ap-practice-4-5-array-algorithms">
+    <title>AP Practice</title>
+    <activity label="apq-4-5-array-algorithms-1">
+      <statement>
+        <p>Consider the following code segment.</p>
+        <program language="java">
+          <code>
+int[] a = {3, 8, 2};
+int m = a[0];
+for (int v : a)
+    if (v &lt; m)
+        m = v;
+System.out.println(m);
+          </code>
+        </program>
+        <p>What is printed as a result of executing the code segment?</p>
+      </statement>
+      <choices randomize="yes">
+        <choice correct="yes">
+          <statement id="apq-4-5-array-algorithms-1-a">
+            <p>2</p>
+          </statement>
+          <feedback id="apq-4-5-array-algorithms-1-a">
+            <p>The loop replaces m whenever it sees a smaller value, so m ends as the smallest element.</p>
+          </feedback>
+        </choice>
+        <choice>
+          <statement id="apq-4-5-array-algorithms-1-b">
+            <p>3</p>
+          </statement>
+          <feedback id="apq-4-5-array-algorithms-1-b">
+            <p>3 is the starting value of m. The last element, 2, is smaller, so m changes.</p>
+          </feedback>
+        </choice>
+        <choice>
+          <statement id="apq-4-5-array-algorithms-1-c">
+            <p>8</p>
+          </statement>
+          <feedback id="apq-4-5-array-algorithms-1-c">
+            <p>8 is the largest element. The test <c>v &lt; m</c> keeps the smaller value.</p>
+          </feedback>
+        </choice>
+        <choice>
+          <statement id="apq-4-5-array-algorithms-1-d">
+            <p>13</p>
+          </statement>
+          <feedback id="apq-4-5-array-algorithms-1-d">
+            <p>13 would be the total of the elements. This code compares values and does not add them.</p>
+          </feedback>
+        </choice>
+      </choices>
+    </activity>
+    <activity label="apq-4-5-array-algorithms-2">
+      <statement>
+        <p>Consider the following method, which is intended to return <c>true</c> if every element of <c>arr</c> is greater than 0 and <c>false</c> otherwise.</p>
+        <program language="java">
+          <code>
+public static boolean allPositive(int[] arr)
+{
+    for (int val : arr)
+    {
+        /* missing code */
+    }
+    return true;
+}
+          </code>
+        </program>
+        <p>Which of the following can replace <c>/* missing code */</c> so that the method works as intended?</p>
+      </statement>
+      <choices randomize="yes">
+        <choice correct="yes">
+          <statement id="apq-4-5-array-algorithms-2-a">
+            <p><c>if (val &lt;= 0) { return false; }</c></p>
+          </statement>
+          <feedback id="apq-4-5-array-algorithms-2-a">
+            <p>One value that is not positive is enough to return false. The method can return true only after every element has been checked, which is why that return statement follows the loop.</p>
+          </feedback>
+        </choice>
+        <choice>
+          <statement id="apq-4-5-array-algorithms-2-b">
+            <p><c>if (val > 0) { return true; }</c></p>
+          </statement>
+          <feedback id="apq-4-5-array-algorithms-2-b">
+            <p>The method would return true as soon as it found one positive value, without checking the rest.</p>
+          </feedback>
+        </choice>
+        <choice>
+          <statement id="apq-4-5-array-algorithms-2-c">
+            <p><c>if (val > 0) { return false; }</c></p>
+          </statement>
+          <feedback id="apq-4-5-array-algorithms-2-c">
+            <p>This returns false for a positive element, which is the opposite of what the method should do.</p>
+          </feedback>
+        </choice>
+        <choice>
+          <statement id="apq-4-5-array-algorithms-2-d">
+            <p><c>return val > 0;</c></p>
+          </statement>
+          <feedback id="apq-4-5-array-algorithms-2-d">
+            <p>This returns during the first pass of the loop, so only the first element is ever checked.</p>
+          </feedback>
+        </choice>
+      </choices>
+    </activity>
+  </subsection>
+
   <subsection xml:id="review-and-frq-practice-for-arrays">
     <title>Review and FRQ Practice for Arrays</title>
     <p>
