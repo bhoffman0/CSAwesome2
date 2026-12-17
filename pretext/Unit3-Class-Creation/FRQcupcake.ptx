@@ -142,7 +142,7 @@ than <c>CupcakeMachine</c>
           3 × $1.75. There are now 5 cupcakes remaining in the machine.</p></cell>
         </row>
         <row left="minor">
-          <cell bottom="minor" right="minor">info = c2.takeOrder(10);</cell>
+          <cell bottom="minor" right="minor">info = c1.takeOrder(10);</cell>
           <cell bottom="minor" right="minor">"Order cannot be filled"</cell>
           <cell bottom="minor" right="minor"><p>A customer attempts to order 10 cupcakes. The
           machine only has 5 cupcakes available, so no order is made.</p></cell>
@@ -598,7 +598,13 @@ generates the same results.
     The following AP rubric is used to grade the CupcakeMachine class. 
     Each item is worth 1 point, for a total of 7 points. Did you receive all of the points? 
     In class, your teacher may have you grade each others’ code.
-    </p>
+  </p>
+  <p>
+    Note: In the scoring critera for point 3, the CED contains an error. The correct constructor header should be:
+  </p>
+  <p>
+    <c>CupcakeMachine(int ___, double ___)</c>
+  </p>
   <figure align="center">
       <caption>Rubric for CupcakeMachine</caption>
       <image source="Unit3-Class-Creation/Figures/cupcakeRubric1.png" width="100%" alt="Rubric for CupcakeMachine Class" />
