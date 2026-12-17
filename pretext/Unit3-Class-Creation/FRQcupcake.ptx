@@ -600,7 +600,7 @@ generates the same results.
     In class, your teacher may have you grade each others’ code.
   </p>
   <p>
-    Note: In the scoring critera for point 3, the CED contains an error. The correct constructor header should be:
+    Note: In the scoring criteria for point 3, the CED contains an error. The correct constructor header should be:
   </p>
   <p>
     <c>CupcakeMachine(int ___, double ___)</c>
