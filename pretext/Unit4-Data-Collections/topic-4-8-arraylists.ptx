@@ -1957,4 +1957,107 @@ public class RunestoneTests extends CodeTestHelper
       </ul>
     </p>
   </subsection>
+  <subsection xml:id="ap-practice-4-8-arraylists">
+    <title>AP Practice</title>
+    <activity label="apq-4-8-arraylists-1">
+      <statement>
+        <p>Consider the following code segment.</p>
+        <program language="java">
+          <code>
+ArrayList&lt;String> names = new ArrayList&lt;String>();
+names.add("A");
+names.add("C");
+names.add(1, "B");
+System.out.println(names.get(1));
+          </code>
+        </program>
+        <p>What is printed as a result of executing the code segment?</p>
+      </statement>
+      <choices randomize="yes">
+        <choice>
+          <statement id="apq-4-8-arraylists-1-a">
+            <p><c>A</c></p>
+          </statement>
+          <feedback id="apq-4-8-arraylists-1-a">
+            <p>A is at index 0. The element at index 1 is the one that was inserted.</p>
+          </feedback>
+        </choice>
+        <choice correct="yes">
+          <statement id="apq-4-8-arraylists-1-b">
+            <p><c>B</c></p>
+          </statement>
+          <feedback id="apq-4-8-arraylists-1-b">
+            <p><c>add(1, "B")</c> inserts B at index 1 and moves C to index 2, so the list is [A, B, C].</p>
+          </feedback>
+        </choice>
+        <choice>
+          <statement id="apq-4-8-arraylists-1-c">
+            <p><c>C</c></p>
+          </statement>
+          <feedback id="apq-4-8-arraylists-1-c">
+            <p>C was at index 1 before the insert, but <c>add(1, "B")</c> shifted it to index 2.</p>
+          </feedback>
+        </choice>
+        <choice>
+          <statement id="apq-4-8-arraylists-1-d">
+            <p>An <c>IndexOutOfBoundsException</c> is thrown</p>
+          </statement>
+          <feedback id="apq-4-8-arraylists-1-d">
+            <p>The list has two elements before the insert, so index 1 is a valid position for <c>add</c>.</p>
+          </feedback>
+        </choice>
+      </choices>
+    </activity>
+    <activity label="apq-4-8-arraylists-2">
+      <statement>
+        <p>Consider the following code segment.</p>
+        <program language="java">
+          <code>
+ArrayList&lt;String> words = new ArrayList&lt;String>();
+words.add("red");
+words.add("green");
+words.add("blue");
+/* missing code */
+System.out.println(words);
+          </code>
+        </program>
+        <p>Which of the following can replace <c>/* missing code */</c> so that the code segment prints <c>[blue, green, red]</c>?</p>
+      </statement>
+      <choices randomize="yes">
+        <choice correct="yes">
+          <statement id="apq-4-8-arraylists-2-a">
+            <p><c>String temp = words.get(0); words.set(0, words.get(2)); words.set(2, temp);</c></p>
+          </statement>
+          <feedback id="apq-4-8-arraylists-2-a">
+            <p>temp saves red. The first <c>set</c> makes the list [blue, green, blue], and the second <c>set</c> puts red at the end.</p>
+          </feedback>
+        </choice>
+        <choice>
+          <statement id="apq-4-8-arraylists-2-b">
+            <p><c>words.set(0, words.get(2)); words.set(2, words.get(0));</c></p>
+          </statement>
+          <feedback id="apq-4-8-arraylists-2-b">
+            <p>After the first statement both ends are blue, so the second statement copies blue again and red is lost.</p>
+          </feedback>
+        </choice>
+        <choice>
+          <statement id="apq-4-8-arraylists-2-c">
+            <p><c>words.add(0, words.get(2)); words.remove(3);</c></p>
+          </statement>
+          <feedback id="apq-4-8-arraylists-2-c">
+            <p>The <c>add</c> gives [blue, red, green, blue], and removing the last element leaves [blue, red, green].</p>
+          </feedback>
+        </choice>
+        <choice>
+          <statement id="apq-4-8-arraylists-2-d">
+            <p><c>words.add(words.remove(0));</c></p>
+          </statement>
+          <feedback id="apq-4-8-arraylists-2-d">
+            <p>This moves red from the front to the end, which gives [green, blue, red].</p>
+          </feedback>
+        </choice>
+      </choices>
+    </activity>
+  </subsection>
+
 </section>

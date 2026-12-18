@@ -1182,4 +1182,118 @@ class WordPair
       </ul>
     </p>
   </subsection>
+  <subsection xml:id="ap-practice-4-9-arraylist-traversal">
+    <title>AP Practice</title>
+    <activity label="apq-4-9-arraylist-traversal-1">
+      <statement>
+        <p>Consider the following code segment.</p>
+        <program language="java">
+          <code>
+ArrayList&lt;Integer> nums = new ArrayList&lt;Integer>();
+nums.add(3);
+nums.add(6);
+nums.add(9);
+nums.add(4);
+for (int i = 0; i &lt; nums.size(); i++)
+{
+    if (nums.get(i) % 3 == 0)
+    {
+        nums.remove(i);
+    }
+}
+System.out.println(nums);
+          </code>
+        </program>
+        <p>What is printed as a result of executing the code segment?</p>
+      </statement>
+      <choices randomize="yes">
+        <choice>
+          <statement id="apq-4-9-arraylist-traversal-1-a">
+            <p><c>[4]</c></p>
+          </statement>
+          <feedback id="apq-4-9-arraylist-traversal-1-a">
+            <p>That is what a correct removal of every multiple of 3 would leave. After a removal, the next element shifts into index i and the loop skips it, so 6 stays in the list.</p>
+          </feedback>
+        </choice>
+        <choice correct="yes">
+          <statement id="apq-4-9-arraylist-traversal-1-b">
+            <p><c>[6, 4]</c></p>
+          </statement>
+          <feedback id="apq-4-9-arraylist-traversal-1-b">
+            <p>Removing 3 shifts 6 into index 0, and the loop moves on to index 1, so 6 is never tested. The 9 is then at index 1 and is removed, and the loop ends because i is 2 and the size is 2.</p>
+          </feedback>
+        </choice>
+        <choice>
+          <statement id="apq-4-9-arraylist-traversal-1-c">
+            <p><c>[6, 9, 4]</c></p>
+          </statement>
+          <feedback id="apq-4-9-arraylist-traversal-1-c">
+            <p>9 is also removed. After 3 is removed, 9 is at index 1, which is the next index the loop tests.</p>
+          </feedback>
+        </choice>
+        <choice>
+          <statement id="apq-4-9-arraylist-traversal-1-d">
+            <p>An <c>IndexOutOfBoundsException</c> is thrown</p>
+          </statement>
+          <feedback id="apq-4-9-arraylist-traversal-1-d">
+            <p>The loop test uses <c>nums.size()</c>, which shrinks as elements are removed, so the loop stops before i is out of range.</p>
+          </feedback>
+        </choice>
+      </choices>
+    </activity>
+    <activity label="apq-4-9-arraylist-traversal-2">
+      <statement>
+        <p>Consider the following method, which is intended to return the number of Strings in <c>words</c> that have more than <c>n</c> characters.</p>
+        <program language="java">
+          <code>
+public static int countLong(ArrayList&lt;String> words, int n)
+{
+    int count = 0;
+    for (int i = 0; i &lt; words.size(); i++)
+    {
+        /* missing code */
+    }
+    return count;
+}
+          </code>
+        </program>
+        <p>Which of the following can replace <c>/* missing code */</c> so that the method works as intended?</p>
+      </statement>
+      <choices randomize="yes">
+        <choice correct="yes">
+          <statement id="apq-4-9-arraylist-traversal-2-a">
+            <p><c>if (words.get(i).length() > n) { count++; }</c></p>
+          </statement>
+          <feedback id="apq-4-9-arraylist-traversal-2-a">
+            <p>The condition is true for a String with more than n characters, and <c>count++</c> adds one for each such String.</p>
+          </feedback>
+        </choice>
+        <choice>
+          <statement id="apq-4-9-arraylist-traversal-2-b">
+            <p><c>if (words.get(i).length() >= n) { count++; }</c></p>
+          </statement>
+          <feedback id="apq-4-9-arraylist-traversal-2-b">
+            <p>This also counts Strings that have exactly n characters.</p>
+          </feedback>
+        </choice>
+        <choice>
+          <statement id="apq-4-9-arraylist-traversal-2-c">
+            <p><c>if (words.get(i).length() > n) { count = i; }</c></p>
+          </statement>
+          <feedback id="apq-4-9-arraylist-traversal-2-c">
+            <p>This stores an index in count. It does not add 1 for each matching String.</p>
+          </feedback>
+        </choice>
+        <choice>
+          <statement id="apq-4-9-arraylist-traversal-2-d">
+            <p><c>if (words[i].length() > n) { count++; }</c></p>
+          </statement>
+          <feedback id="apq-4-9-arraylist-traversal-2-d">
+            <p>Square brackets are for arrays. An element of an ArrayList is accessed with <c>get</c>, so this does not compile.</p>
+          </feedback>
+        </choice>
+      </choices>
+    </activity>
+  </subsection>
+
 </section>

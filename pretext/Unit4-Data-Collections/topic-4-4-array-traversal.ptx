@@ -2064,4 +2064,115 @@ public class RunestoneTests extends CodeTestHelper
 
     <interactive iframe="iframe/csagames.html" width="95%" aspect="1:1" />
   </subsection>
+  <subsection xml:id="ap-practice-4-4-array-traversal">
+    <title>AP Practice</title>
+    <activity label="apq-4-4-array-traversal-1">
+      <statement>
+        <p>Consider the following code segment.</p>
+        <program language="java">
+          <code>
+int[] arr = {2, 5, 3, 8};
+for (int i = 0; i &lt; arr.length - 1; i++)
+{
+    arr[i] = arr[i + 1];
+}
+System.out.println(arr[0] + " " + arr[1] + " " + arr[2] + " " + arr[3]);
+          </code>
+        </program>
+        <p>What is printed as a result of executing the code segment?</p>
+      </statement>
+      <choices randomize="yes">
+        <choice>
+          <statement id="apq-4-4-array-traversal-1-a">
+            <p><c>2 5 3 8</c></p>
+          </statement>
+          <feedback id="apq-4-4-array-traversal-1-a">
+            <p>The loop assigns to the elements, so the array does change.</p>
+          </feedback>
+        </choice>
+        <choice>
+          <statement id="apq-4-4-array-traversal-1-b">
+            <p><c>2 2 5 3</c></p>
+          </statement>
+          <feedback id="apq-4-4-array-traversal-1-b">
+            <p>That is the result of copying each element from its left neighbor. This code copies from the right neighbor, <c>arr[i + 1]</c>.</p>
+          </feedback>
+        </choice>
+        <choice>
+          <statement id="apq-4-4-array-traversal-1-c">
+            <p><c>5 3 8 2</c></p>
+          </statement>
+          <feedback id="apq-4-4-array-traversal-1-c">
+            <p>Nothing writes the original first element into the last position, so this is not a rotation.</p>
+          </feedback>
+        </choice>
+        <choice correct="yes">
+          <statement id="apq-4-4-array-traversal-1-d">
+            <p><c>5 3 8 8</c></p>
+          </statement>
+          <feedback id="apq-4-4-array-traversal-1-d">
+            <p>Each pass copies the next element one place to the left. The loop stops before the last index, so the last element keeps its value, 8.</p>
+          </feedback>
+        </choice>
+      </choices>
+    </activity>
+    <activity label="apq-4-4-array-traversal-2">
+      <statement>
+        <p>Which of the following code segments doubles the value of every element in the <c>int</c> array <c>nums</c>?</p>
+        <program language="java">
+          <code>
+I.  for (int i = 0; i &lt; nums.length; i++)
+    {
+        nums[i] *= 2;
+    }
+
+II. for (int n : nums)
+    {
+        n *= 2;
+    }
+
+III. for (int i = nums.length - 1; i >= 0; i--)
+     {
+         nums[i] *= 2;
+     }
+          </code>
+        </program>
+      </statement>
+      <choices randomize="yes">
+        <choice>
+          <statement id="apq-4-4-array-traversal-2-a">
+            <p>I only</p>
+          </statement>
+          <feedback id="apq-4-4-array-traversal-2-a">
+            <p>III also doubles every element. It visits the indexes from the last to the first, and each element is still visited once.</p>
+          </feedback>
+        </choice>
+        <choice>
+          <statement id="apq-4-4-array-traversal-2-b">
+            <p>I and II only</p>
+          </statement>
+          <feedback id="apq-4-4-array-traversal-2-b">
+            <p>II changes only the loop variable <c>n</c>, which is a copy of an element. The array is not changed.</p>
+          </feedback>
+        </choice>
+        <choice correct="yes">
+          <statement id="apq-4-4-array-traversal-2-c">
+            <p>I and III only</p>
+          </statement>
+          <feedback id="apq-4-4-array-traversal-2-c">
+            <p>I and III assign to <c>nums[i]</c> for every index, in forward and in backward order. In II, <c>n *= 2</c> changes only a copy.</p>
+          </feedback>
+        </choice>
+        <choice>
+          <statement id="apq-4-4-array-traversal-2-d">
+            <p>I, II, and III</p>
+          </statement>
+          <feedback id="apq-4-4-array-traversal-2-d">
+            <p>Assigning to the enhanced for loop variable does not change the array, so II leaves every element as it was.</p>
+          </feedback>
+        </choice>
+      </choices>
+    </activity>
+  </subsection>
+
 </section>

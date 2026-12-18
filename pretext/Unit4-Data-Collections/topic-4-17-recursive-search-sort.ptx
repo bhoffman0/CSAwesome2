@@ -585,6 +585,137 @@ public class SortTest
     </p>
   </subsection>
 
+  <subsection xml:id="ap-practice-4-17-recursive-search-sort">
+    <title>AP Practice</title>
+    <activity label="apq-4-17-recursive-search-sort-1">
+      <statement>
+        <p>Consider the following method.</p>
+        <program language="java">
+          <code>
+public static int binarySearch(int[] arr, int target)
+{
+    int left = 0;
+    int right = arr.length - 1;
+    while (left &lt;= right)
+    {
+        int mid = (left + right) / 2;
+        if (arr[mid] == target)
+        {
+            return mid;
+        }
+        else if (arr[mid] &lt; target)
+        {
+            left = mid + 1;
+        }
+        else
+        {
+            right = mid - 1;
+        }
+    }
+    return -1;
+}
+          </code>
+        </program>
+        <p>The array <c>data</c> contains <c>{2, 5, 8, 12, 16, 23, 38, 56, 72}</c>. How many times does the body of the while loop execute when <c>binarySearch(data, 23)</c> is called?</p>
+      </statement>
+      <choices randomize="yes">
+        <choice>
+          <statement id="apq-4-17-recursive-search-sort-1-a">
+            <p>1</p>
+          </statement>
+          <feedback id="apq-4-17-recursive-search-sort-1-a">
+            <p>On the first iteration mid is 4, and <c>data[4]</c> is 16, which is not 23.</p>
+          </feedback>
+        </choice>
+        <choice correct="yes">
+          <statement id="apq-4-17-recursive-search-sort-1-b">
+            <p>3</p>
+          </statement>
+          <feedback id="apq-4-17-recursive-search-sort-1-b">
+            <p>mid is 4 (16, too small), then 6 (38, too large), then 5 (23, found). The third iteration returns.</p>
+          </feedback>
+        </choice>
+        <choice>
+          <statement id="apq-4-17-recursive-search-sort-1-c">
+            <p>5</p>
+          </statement>
+          <feedback id="apq-4-17-recursive-search-sort-1-c">
+            <p>5 is the index of 23, not the number of iterations.</p>
+          </feedback>
+        </choice>
+        <choice>
+          <statement id="apq-4-17-recursive-search-sort-1-d">
+            <p>6</p>
+          </statement>
+          <feedback id="apq-4-17-recursive-search-sort-1-d">
+            <p>A sequential search needs 6 comparisons to reach 23. A binary search discards half of the remaining range on each iteration.</p>
+          </feedback>
+        </choice>
+      </choices>
+    </activity>
+    <activity label="apq-4-17-recursive-search-sort-2">
+      <statement>
+        <p>Consider the following method, which is intended to return the index of <c>target</c> in the array <c>arr</c> between indexes <c>low</c> and <c>high</c>, inclusive, or -1 if <c>target</c> is not found. The array is sorted in ascending order.</p>
+        <program language="java">
+          <code>
+public static int search(int[] arr, int target, int low, int high)
+{
+    if (low > high)
+    {
+        return -1;
+    }
+    int mid = (low + high) / 2;
+    if (arr[mid] == target)
+    {
+        return mid;
+    }
+    if (arr[mid] &lt; target)
+    {
+        return /* missing code */;
+    }
+    return search(arr, target, low, mid - 1);
+}
+          </code>
+        </program>
+        <p>Which of the following can replace <c>/* missing code */</c> so that the method works as intended?</p>
+      </statement>
+      <choices randomize="yes">
+        <choice correct="yes">
+          <statement id="apq-4-17-recursive-search-sort-2-a">
+            <p><c>search(arr, target, mid + 1, high)</c></p>
+          </statement>
+          <feedback id="apq-4-17-recursive-search-sort-2-a">
+            <p><c>arr[mid]</c> is less than target, so target can only be to the right of mid. mid has been ruled out, so the search continues at <c>mid + 1</c>.</p>
+          </feedback>
+        </choice>
+        <choice>
+          <statement id="apq-4-17-recursive-search-sort-2-b">
+            <p><c>search(arr, target, mid, high)</c></p>
+          </statement>
+          <feedback id="apq-4-17-recursive-search-sort-2-b">
+            <p>mid has just been ruled out, but this call includes it. For some targets the call repeats with the same arguments and never ends.</p>
+          </feedback>
+        </choice>
+        <choice>
+          <statement id="apq-4-17-recursive-search-sort-2-c">
+            <p><c>search(arr, target, low, mid - 1)</c></p>
+          </statement>
+          <feedback id="apq-4-17-recursive-search-sort-2-c">
+            <p>This searches the lower half. The array is in ascending order, so a value greater than <c>arr[mid]</c> cannot be there.</p>
+          </feedback>
+        </choice>
+        <choice>
+          <statement id="apq-4-17-recursive-search-sort-2-d">
+            <p><c>1 + search(arr, target, mid + 1, high)</c></p>
+          </statement>
+          <feedback id="apq-4-17-recursive-search-sort-2-d">
+            <p>The recursive call already returns an index in arr, so adding 1 makes the returned index wrong.</p>
+          </feedback>
+        </choice>
+      </choices>
+    </activity>
+  </subsection>
+
   <subsection xml:id="summary-and-review-exercises">
     <title>Summary and Review Exercises</title>
     <p>

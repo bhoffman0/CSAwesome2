@@ -1309,6 +1309,129 @@ public class ParallelTests
     </p>
   </subsection>
 
+  <subsection xml:id="ap-practice-4-10-arraylist-algorithms">
+    <title>AP Practice</title>
+    <activity label="apq-4-10-arraylist-algorithms-1">
+      <statement>
+        <p>Consider the following code segment.</p>
+        <program language="java">
+          <code>
+ArrayList&lt;Integer> list = new ArrayList&lt;Integer>();
+list.add(1);
+list.add(2);
+list.add(3);
+int first = list.remove(0);
+list.add(first);
+System.out.println(list.get(0));
+          </code>
+        </program>
+        <p>What is printed as a result of executing the code segment?</p>
+      </statement>
+      <choices randomize="yes">
+        <choice>
+          <statement id="apq-4-10-arraylist-algorithms-1-a">
+            <p>1</p>
+          </statement>
+          <feedback id="apq-4-10-arraylist-algorithms-1-a">
+            <p>1 was the first element, but <c>list.remove(0)</c> takes it out and <c>add</c> puts it at the end.</p>
+          </feedback>
+        </choice>
+        <choice correct="yes">
+          <statement id="apq-4-10-arraylist-algorithms-1-b">
+            <p>2</p>
+          </statement>
+          <feedback id="apq-4-10-arraylist-algorithms-1-b">
+            <p><c>remove(0)</c> removes and returns 1, and <c>add</c> puts it at the end, so the list is [2, 3, 1].</p>
+          </feedback>
+        </choice>
+        <choice>
+          <statement id="apq-4-10-arraylist-algorithms-1-c">
+            <p>3</p>
+          </statement>
+          <feedback id="apq-4-10-arraylist-algorithms-1-c">
+            <p>3 is at index 1 after the change. The list is [2, 3, 1].</p>
+          </feedback>
+        </choice>
+        <choice>
+          <statement id="apq-4-10-arraylist-algorithms-1-d">
+            <p>An exception is thrown</p>
+          </statement>
+          <feedback id="apq-4-10-arraylist-algorithms-1-d">
+            <p><c>remove(0)</c> returns the removed element, which is stored in <c>first</c>, so the code runs without an error.</p>
+          </feedback>
+        </choice>
+      </choices>
+    </activity>
+    <activity label="apq-4-10-arraylist-algorithms-2">
+      <statement>
+        <p>Each of the following code segments is intended to remove every negative value from the <c>ArrayList&lt;Integer></c> named <c>nums</c>.</p>
+        <program language="java">
+          <code>
+I.  for (int i = 0; i &lt; nums.size(); i++)
+    {
+        if (nums.get(i) &lt; 0)
+        {
+            nums.remove(i);
+            i--;
+        }
+    }
+
+II. for (int i = 0; i &lt; nums.size(); i++)
+    {
+        if (nums.get(i) &lt; 0)
+        {
+            nums.remove(i);
+        }
+    }
+
+III. for (int i = nums.size() - 1; i >= 0; i--)
+     {
+         if (nums.get(i) &lt; 0)
+         {
+             nums.remove(i);
+         }
+     }
+          </code>
+        </program>
+        <p>Which of the code segments removes every negative value for any contents of <c>nums</c>?</p>
+      </statement>
+      <choices randomize="yes">
+        <choice>
+          <statement id="apq-4-10-arraylist-algorithms-2-a">
+            <p>I only</p>
+          </statement>
+          <feedback id="apq-4-10-arraylist-algorithms-2-a">
+            <p>III also works. It starts at the end, so a removal never shifts an element that has not been tested yet.</p>
+          </feedback>
+        </choice>
+        <choice correct="yes">
+          <statement id="apq-4-10-arraylist-algorithms-2-b">
+            <p>I and III only</p>
+          </statement>
+          <feedback id="apq-4-10-arraylist-algorithms-2-b">
+            <p>I steps back with <c>i--</c> after a removal. III starts at the end, where a removal cannot shift an untested element. II skips the element that moves into index i.</p>
+          </feedback>
+        </choice>
+        <choice>
+          <statement id="apq-4-10-arraylist-algorithms-2-c">
+            <p>II and III only</p>
+          </statement>
+          <feedback id="apq-4-10-arraylist-algorithms-2-c">
+            <p>II skips the element that shifts into index i after a removal, so two negative values in a row leave one of them behind.</p>
+          </feedback>
+        </choice>
+        <choice>
+          <statement id="apq-4-10-arraylist-algorithms-2-d">
+            <p>I, II, and III</p>
+          </statement>
+          <feedback id="apq-4-10-arraylist-algorithms-2-d">
+            <p>II skips the element that shifts into index i after a removal, so two negative values in a row leave one of them behind.</p>
+          </feedback>
+        </choice>
+      </choices>
+    </activity>
+  </subsection>
+
   <subsection xml:id="review-and-frq-practice-with-arraylists">
     <title>Review and FRQ Practice with ArrayLists</title>
     <p>

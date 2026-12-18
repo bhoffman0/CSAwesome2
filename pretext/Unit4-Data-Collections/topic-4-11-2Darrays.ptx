@@ -1637,4 +1637,126 @@ public class RunestoneTests extends CodeTestHelper
       <interactive iframe="iframe/csagames.html" width="95%" aspect="1:1" />
     </p>
   </subsection>
+  <subsection xml:id="ap-practice-4-11-2Darrays">
+    <title>AP Practice</title>
+    <activity label="apq-4-11-2Darrays-1">
+      <statement>
+        <p>Consider the following code segment.</p>
+        <program language="java">
+          <code>
+int[][] grid = {{1, 2, 3}, {4, 5, 6}};
+System.out.println(grid.length + " " + grid[0].length + " " + grid[1][2]);
+          </code>
+        </program>
+        <p>What is printed as a result of executing the code segment?</p>
+      </statement>
+      <choices randomize="yes">
+        <choice>
+          <statement id="apq-4-11-2Darrays-1-a">
+            <p><c>2 3 2</c></p>
+          </statement>
+          <feedback id="apq-4-11-2Darrays-1-a">
+            <p><c>grid[1][2]</c> is row 1, column 2, counting from 0. The value 2 is at row 0, column 1.</p>
+          </feedback>
+        </choice>
+        <choice correct="yes">
+          <statement id="apq-4-11-2Darrays-1-b">
+            <p><c>2 3 6</c></p>
+          </statement>
+          <feedback id="apq-4-11-2Darrays-1-b">
+            <p><c>grid.length</c> is the number of rows, 2. <c>grid[0].length</c> is the number of columns, 3. <c>grid[1][2]</c> is row 1, column 2, which holds 6.</p>
+          </feedback>
+        </choice>
+        <choice>
+          <statement id="apq-4-11-2Darrays-1-c">
+            <p><c>3 2 6</c></p>
+          </statement>
+          <feedback id="apq-4-11-2Darrays-1-c">
+            <p><c>grid.length</c> is the number of rows, not the number of columns, so it is 2.</p>
+          </feedback>
+        </choice>
+        <choice>
+          <statement id="apq-4-11-2Darrays-1-d">
+            <p>An <c>ArrayIndexOutOfBoundsException</c> is thrown</p>
+          </statement>
+          <feedback id="apq-4-11-2Darrays-1-d">
+            <p>The first index selects the row and the second selects the column. <c>grid[1][2]</c> is a valid position in an array with 2 rows and 3 columns.</p>
+          </feedback>
+        </choice>
+      </choices>
+    </activity>
+    <activity label="apq-4-11-2Darrays-2">
+      <statement>
+        <p>Assume that the following declaration has been made.</p>
+        <program language="java">
+          <code>
+int[][] grid = new int[3][5];
+          </code>
+        </program>
+        <p>Which of the following code segments stores 7 in every element of <c>grid</c>?</p>
+        <program language="java">
+          <code>
+I.  for (int r = 0; r &lt; grid.length; r++)
+    {
+        for (int c = 0; c &lt; grid[0].length; c++)
+        {
+            grid[r][c] = 7;
+        }
+    }
+
+II. for (int r = 0; r &lt; grid[0].length; r++)
+    {
+        for (int c = 0; c &lt; grid.length; c++)
+        {
+            grid[r][c] = 7;
+        }
+    }
+
+III. for (int[] row : grid)
+     {
+         for (int c = 0; c &lt; row.length; c++)
+         {
+             row[c] = 7;
+         }
+     }
+          </code>
+        </program>
+      </statement>
+      <choices randomize="yes">
+        <choice>
+          <statement id="apq-4-11-2Darrays-2-a">
+            <p>I only</p>
+          </statement>
+          <feedback id="apq-4-11-2Darrays-2-a">
+            <p>III also works. In the enhanced for loop, <c>row</c> refers to one of the rows of grid, so assigning to <c>row[c]</c> changes grid.</p>
+          </feedback>
+        </choice>
+        <choice correct="yes">
+          <statement id="apq-4-11-2Darrays-2-b">
+            <p>I and III only</p>
+          </statement>
+          <feedback id="apq-4-11-2Darrays-2-b">
+            <p>I uses <c>grid.length</c> for the rows and <c>grid[0].length</c> for the columns. III visits each row and then each column of that row. II swaps the two limits.</p>
+          </feedback>
+        </choice>
+        <choice>
+          <statement id="apq-4-11-2Darrays-2-c">
+            <p>II and III only</p>
+          </statement>
+          <feedback id="apq-4-11-2Darrays-2-c">
+            <p>II uses the number of columns, 5, as the limit for the row index, but grid has only 3 rows. It throws an <c>ArrayIndexOutOfBoundsException</c> when r is 3.</p>
+          </feedback>
+        </choice>
+        <choice>
+          <statement id="apq-4-11-2Darrays-2-d">
+            <p>I, II, and III</p>
+          </statement>
+          <feedback id="apq-4-11-2Darrays-2-d">
+            <p>II uses the number of columns, 5, as the limit for the row index, but grid has only 3 rows. It throws an <c>ArrayIndexOutOfBoundsException</c> when r is 3.</p>
+          </feedback>
+        </choice>
+      </choices>
+    </activity>
+  </subsection>
+
 </section>

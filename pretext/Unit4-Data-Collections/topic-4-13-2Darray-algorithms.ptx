@@ -519,6 +519,112 @@ public class RunestoneTests extends CodeTestHelper
     </activity>
   </subsection>
 
+  <subsection xml:id="ap-practice-4-13-2Darray-algorithms">
+    <title>AP Practice</title>
+    <activity label="apq-4-13-2Darray-algorithms-1">
+      <statement>
+        <p>Consider the following code segment.</p>
+        <program language="java">
+          <code>
+int[][] g = {{2, 4, 6}, {1, 3, 5}, {7, 8, 9}};
+int s = 0;
+for (int i = 0; i &lt; g.length; i++)
+    s += g[i][i];
+System.out.println(s);
+          </code>
+        </program>
+        <p>What is printed as a result of executing the code segment?</p>
+      </statement>
+      <choices randomize="yes">
+        <choice>
+          <statement id="apq-4-13-2Darray-algorithms-1-a">
+            <p>10</p>
+          </statement>
+          <feedback id="apq-4-13-2Darray-algorithms-1-a">
+            <p>10 is the sum of the first column, 2 + 1 + 7. This code uses the same index for the row and the column.</p>
+          </feedback>
+        </choice>
+        <choice correct="yes">
+          <statement id="apq-4-13-2Darray-algorithms-1-b">
+            <p>14</p>
+          </statement>
+          <feedback id="apq-4-13-2Darray-algorithms-1-b">
+            <p>The loop adds g[0][0], g[1][1] and g[2][2], which are 2, 3 and 9.</p>
+          </feedback>
+        </choice>
+        <choice>
+          <statement id="apq-4-13-2Darray-algorithms-1-c">
+            <p>16</p>
+          </statement>
+          <feedback id="apq-4-13-2Darray-algorithms-1-c">
+            <p>16 is the sum of the other diagonal, g[0][2], g[1][1] and g[2][0]. Here the row and column indexes are equal, which gives the diagonal from the top left.</p>
+          </feedback>
+        </choice>
+        <choice>
+          <statement id="apq-4-13-2Darray-algorithms-1-d">
+            <p>45</p>
+          </statement>
+          <feedback id="apq-4-13-2Darray-algorithms-1-d">
+            <p>45 is the sum of all nine elements. The loop has no inner loop, so it visits only three of them.</p>
+          </feedback>
+        </choice>
+      </choices>
+    </activity>
+    <activity label="apq-4-13-2Darray-algorithms-2">
+      <statement>
+        <p>Consider the following method, which is intended to return the sum of the values in column <c>col</c> of the two-dimensional <c>int</c> array <c>grid</c>.</p>
+        <program language="java">
+          <code>
+public static int columnSum(int[][] grid, int col)
+{
+    int sum = 0;
+    for (int r = 0; r &lt; grid.length; r++)
+    {
+        /* missing code */
+    }
+    return sum;
+}
+          </code>
+        </program>
+        <p>Which of the following can replace <c>/* missing code */</c> so that the method works as intended?</p>
+      </statement>
+      <choices randomize="yes">
+        <choice correct="yes">
+          <statement id="apq-4-13-2Darray-algorithms-2-a">
+            <p><c>sum += grid[r][col];</c></p>
+          </statement>
+          <feedback id="apq-4-13-2Darray-algorithms-2-a">
+            <p>r is the row and col is the column. Each pass adds the value in column col of row r.</p>
+          </feedback>
+        </choice>
+        <choice>
+          <statement id="apq-4-13-2Darray-algorithms-2-b">
+            <p><c>sum += grid[col][r];</c></p>
+          </statement>
+          <feedback id="apq-4-13-2Darray-algorithms-2-b">
+            <p>This reverses the two indexes, so it adds the values from row col instead of column col.</p>
+          </feedback>
+        </choice>
+        <choice>
+          <statement id="apq-4-13-2Darray-algorithms-2-c">
+            <p><c>sum = grid[r][col];</c></p>
+          </statement>
+          <feedback id="apq-4-13-2Darray-algorithms-2-c">
+            <p>This replaces sum on each pass instead of adding to it, so the method returns only the value from the last row.</p>
+          </feedback>
+        </choice>
+        <choice>
+          <statement id="apq-4-13-2Darray-algorithms-2-d">
+            <p><c>sum += grid[0][col];</c></p>
+          </statement>
+          <feedback id="apq-4-13-2Darray-algorithms-2-d">
+            <p>This adds the same element, the one in row 0, on every pass.</p>
+          </feedback>
+        </choice>
+      </choices>
+    </activity>
+  </subsection>
+
   <subsection xml:id="review-and-frq-practice-with-2d-arrays">
     <title>Review and FRQ Practice with 2D arrays</title>
     <p>
