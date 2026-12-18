@@ -787,6 +787,109 @@ while (i &lt;= 4)
     <interactive iframe="iframe/csagames.html" width="95%" aspect="1:1" />
   </subsection>
 
+  <subsection xml:id="ap-practice-2-12-loop-analysis">
+    <title>AP Practice</title>
+    <activity label="apq-2-12-loop-analysis-1">
+      <statement>
+        <p>Consider the following code segment.</p>
+        <program language="java">
+          <code>
+int count = 0;
+for (int i = 3; i &lt;= 20; i += 4)
+{
+    count++;
+}
+System.out.println(count);
+          </code>
+        </program>
+        <p>What is printed as a result of executing the code segment?</p>
+      </statement>
+      <choices randomize="yes">
+        <choice>
+          <statement id="apq-2-12-loop-analysis-1-a">
+            <p>4</p>
+          </statement>
+          <feedback id="apq-2-12-loop-analysis-1-a">
+            <p>The expression <c>(20 - 3) / 4</c> rounds down to 4, but the loop body also runs for the starting value of i.</p>
+          </feedback>
+        </choice>
+        <choice correct="yes">
+          <statement id="apq-2-12-loop-analysis-1-b">
+            <p>5</p>
+          </statement>
+          <feedback id="apq-2-12-loop-analysis-1-b">
+            <p>i takes the values 3, 7, 11, 15 and 19. The next value, 23, is greater than 20.</p>
+          </feedback>
+        </choice>
+        <choice>
+          <statement id="apq-2-12-loop-analysis-1-c">
+            <p>6</p>
+          </statement>
+          <feedback id="apq-2-12-loop-analysis-1-c">
+            <p>After 19, i becomes 23, which fails the test <c>i &lt;= 20</c>, so the body does not run a sixth time.</p>
+          </feedback>
+        </choice>
+        <choice>
+          <statement id="apq-2-12-loop-analysis-1-d">
+            <p>18</p>
+          </statement>
+          <feedback id="apq-2-12-loop-analysis-1-d">
+            <p>That counts every integer from 3 through 20. Here i increases by 4 each time, not by 1.</p>
+          </feedback>
+        </choice>
+      </choices>
+    </activity>
+    <activity label="apq-2-12-loop-analysis-2">
+      <statement>
+        <p>Consider the following code segment.</p>
+        <program language="java">
+          <code>
+int count = 0;
+for (int i = 1; i &lt;= 4; i++)
+    for (int j = i; j &lt;= 4; j++)
+        count++;
+System.out.println(count);
+          </code>
+        </program>
+        <p>How many times is the statement <c>count++</c> executed?</p>
+      </statement>
+      <choices randomize="yes">
+        <choice>
+          <statement id="apq-2-12-loop-analysis-2-a">
+            <p>4</p>
+          </statement>
+          <feedback id="apq-2-12-loop-analysis-2-a">
+            <p>That counts only the first pass of the outer loop, and the inner loop runs 4 times on that pass alone.</p>
+          </feedback>
+        </choice>
+        <choice>
+          <statement id="apq-2-12-loop-analysis-2-b">
+            <p>6</p>
+          </statement>
+          <feedback id="apq-2-12-loop-analysis-2-b">
+            <p>That is 3 + 2 + 1. When i is 1, the inner loop still runs 4 times, for j equal to 1, 2, 3 and 4.</p>
+          </feedback>
+        </choice>
+        <choice correct="yes">
+          <statement id="apq-2-12-loop-analysis-2-c">
+            <p>10</p>
+          </statement>
+          <feedback id="apq-2-12-loop-analysis-2-c">
+            <p>The inner loop runs 4 times when i is 1, then 3, 2 and 1 times, and 4 + 3 + 2 + 1 is 10.</p>
+          </feedback>
+        </choice>
+        <choice>
+          <statement id="apq-2-12-loop-analysis-2-d">
+            <p>16</p>
+          </statement>
+          <feedback id="apq-2-12-loop-analysis-2-d">
+            <p>That would be right if j started at 1. Here j starts at i, so the inner loop gets shorter on each pass.</p>
+          </feedback>
+        </choice>
+      </choices>
+    </activity>
+  </subsection>
+
   <subsection xml:id="review-practice-for-loops">
     <title>Review/Practice for Loops</title>
     <p>

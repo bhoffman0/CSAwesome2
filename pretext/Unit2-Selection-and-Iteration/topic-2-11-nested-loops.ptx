@@ -613,4 +613,137 @@ public class RunestoneTests extends CodeTestHelper
       </ul>
     </p>
   </subsection>
+  <subsection xml:id="ap-practice-2-11-nested-loops">
+    <title>AP Practice</title>
+    <activity label="apq-2-11-nested-loops-1">
+      <statement>
+        <p>Consider the following code segment.</p>
+        <program language="java">
+          <code>
+int count = 0;
+for (int row = 0; row &lt; 3; row++)
+    for (int col = 0; col &lt; 4; col++)
+        count++;
+System.out.println(count);
+          </code>
+        </program>
+        <p>What is printed as a result of executing the code segment?</p>
+      </statement>
+      <choices randomize="yes">
+        <choice>
+          <statement id="apq-2-11-nested-loops-1-a">
+            <p>3</p>
+          </statement>
+          <feedback id="apq-2-11-nested-loops-1-a">
+            <p>The outer loop runs 3 times, but the inner loop runs 4 times for each of them.</p>
+          </feedback>
+        </choice>
+        <choice>
+          <statement id="apq-2-11-nested-loops-1-b">
+            <p>4</p>
+          </statement>
+          <feedback id="apq-2-11-nested-loops-1-b">
+            <p>The inner loop runs 4 times each time it starts, and it starts 3 times.</p>
+          </feedback>
+        </choice>
+        <choice>
+          <statement id="apq-2-11-nested-loops-1-c">
+            <p>7</p>
+          </statement>
+          <feedback id="apq-2-11-nested-loops-1-c">
+            <p>That adds the two loop counts. The inner loop runs completely for each pass of the outer loop, so the counts multiply.</p>
+          </feedback>
+        </choice>
+        <choice correct="yes">
+          <statement id="apq-2-11-nested-loops-1-d">
+            <p>12</p>
+          </statement>
+          <feedback id="apq-2-11-nested-loops-1-d">
+            <p>The inner loop runs 4 times for each of the 3 passes of the outer loop, so <c>count++</c> executes 3 * 4 times.</p>
+          </feedback>
+        </choice>
+      </choices>
+    </activity>
+    <activity label="apq-2-11-nested-loops-2">
+      <statement>
+        <p>The following output is to be printed by a code segment.</p>
+        <program language="java">
+          <code>
+1
+12
+123
+          </code>
+        </program>
+        <p>Which of the following code segments produces this output?</p>
+        <program language="java">
+          <code>
+I.  for (int row = 1; row &lt;= 3; row++)
+    {
+        for (int col = 1; col &lt;= row; col++)
+        {
+            System.out.print(col);
+        }
+        System.out.println();
+    }
+
+II. for (int row = 1; row &lt;= 3; row++)
+    {
+        for (int col = 1; col &lt;= row; col++)
+        {
+            System.out.print(row);
+        }
+        System.out.println();
+    }
+
+III. for (int row = 1; row &lt;= 3; row++)
+     {
+         for (int col = 1; col &lt;= 3; col++)
+         {
+             if (col &lt;= row)
+             {
+                 System.out.print(col);
+             }
+         }
+         System.out.println();
+     }
+          </code>
+        </program>
+      </statement>
+      <choices randomize="yes">
+        <choice>
+          <statement id="apq-2-11-nested-loops-2-a">
+            <p>I only</p>
+          </statement>
+          <feedback id="apq-2-11-nested-loops-2-a">
+            <p>III also produces this output. Its inner loop always runs 3 times, but the <c>if</c> prints col only when <c>col &lt;= row</c>.</p>
+          </feedback>
+        </choice>
+        <choice>
+          <statement id="apq-2-11-nested-loops-2-b">
+            <p>I and II only</p>
+          </statement>
+          <feedback id="apq-2-11-nested-loops-2-b">
+            <p>II prints row instead of col, so its output is 1, 22 and 333 on separate lines.</p>
+          </feedback>
+        </choice>
+        <choice correct="yes">
+          <statement id="apq-2-11-nested-loops-2-c">
+            <p>I and III only</p>
+          </statement>
+          <feedback id="apq-2-11-nested-loops-2-c">
+            <p>I prints the values of col from 1 up to row on each line. III visits every col but prints only those that are at most row, which gives the same lines. II prints row instead of col.</p>
+          </feedback>
+        </choice>
+        <choice>
+          <statement id="apq-2-11-nested-loops-2-d">
+            <p>II and III only</p>
+          </statement>
+          <feedback id="apq-2-11-nested-loops-2-d">
+            <p>II prints row instead of col, so its second line is 22 and not 12.</p>
+          </feedback>
+        </choice>
+      </choices>
+    </activity>
+  </subsection>
+
 </section>

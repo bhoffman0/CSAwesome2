@@ -1209,4 +1209,112 @@ public class RunestoneTests extends CodeTestHelper
       </ul>
     </p>
   </subsection>
+  <subsection xml:id="ap-practice-2-9-loop-algorithms">
+    <title>AP Practice</title>
+    <activity label="apq-2-9-loop-algorithms-1">
+      <statement>
+        <p>Consider the following code segment.</p>
+        <program language="java">
+          <code>
+int sum = 0;
+for (int i = 1; i &lt;= 4; i++)
+    sum += i;
+System.out.println(sum);
+          </code>
+        </program>
+        <p>What is printed as a result of executing the code segment?</p>
+      </statement>
+      <choices randomize="yes">
+        <choice>
+          <statement id="apq-2-9-loop-algorithms-1-a">
+            <p>4</p>
+          </statement>
+          <feedback id="apq-2-9-loop-algorithms-1-a">
+            <p>4 is the last value of i. The variable sum adds up every value, so it ends larger.</p>
+          </feedback>
+        </choice>
+        <choice>
+          <statement id="apq-2-9-loop-algorithms-1-b">
+            <p>6</p>
+          </statement>
+          <feedback id="apq-2-9-loop-algorithms-1-b">
+            <p>6 is the total of 1, 2 and 3. The test <c>i &lt;= 4</c> also lets i be 4.</p>
+          </feedback>
+        </choice>
+        <choice correct="yes">
+          <statement id="apq-2-9-loop-algorithms-1-c">
+            <p>10</p>
+          </statement>
+          <feedback id="apq-2-9-loop-algorithms-1-c">
+            <p>sum collects 1 + 2 + 3 + 4.</p>
+          </feedback>
+        </choice>
+        <choice>
+          <statement id="apq-2-9-loop-algorithms-1-d">
+            <p>15</p>
+          </statement>
+          <feedback id="apq-2-9-loop-algorithms-1-d">
+            <p>15 is the total of 1 through 5. The loop stops after i is 4.</p>
+          </feedback>
+        </choice>
+      </choices>
+    </activity>
+    <activity label="apq-2-9-loop-algorithms-2">
+      <statement>
+        <p>Consider the following method, which is intended to return the number of integers from 1 through <c>n</c>, inclusive, that are divisible by 3.</p>
+        <program language="java">
+          <code>
+public static int countThrees(int n)
+{
+    int count = 0;
+    for (int i = 1; i &lt;= n; i++)
+    {
+        if (/* missing condition */)
+        {
+            count++;
+        }
+    }
+    return count;
+}
+          </code>
+        </program>
+        <p>Which of the following can replace <c>/* missing condition */</c> so that the method works as intended?</p>
+      </statement>
+      <choices randomize="yes">
+        <choice correct="yes">
+          <statement id="apq-2-9-loop-algorithms-2-a">
+            <p><c>i % 3 == 0</c></p>
+          </statement>
+          <feedback id="apq-2-9-loop-algorithms-2-a">
+            <p><c>i % 3 == 0</c> is true exactly when i is divisible by 3, so count goes up once for each multiple of 3.</p>
+          </feedback>
+        </choice>
+        <choice>
+          <statement id="apq-2-9-loop-algorithms-2-b">
+            <p><c>i / 3 == 0</c></p>
+          </statement>
+          <feedback id="apq-2-9-loop-algorithms-2-b">
+            <p>With integer division, <c>i / 3</c> is 0 only when i is 1 or 2.</p>
+          </feedback>
+        </choice>
+        <choice>
+          <statement id="apq-2-9-loop-algorithms-2-c">
+            <p><c>i % 3 == 1</c></p>
+          </statement>
+          <feedback id="apq-2-9-loop-algorithms-2-c">
+            <p>This is true for 1, 4, 7 and so on, which are each one more than a multiple of 3.</p>
+          </feedback>
+        </choice>
+        <choice>
+          <statement id="apq-2-9-loop-algorithms-2-d">
+            <p><c>n % 3 == 0</c></p>
+          </statement>
+          <feedback id="apq-2-9-loop-algorithms-2-d">
+            <p>This tests n, which does not change inside the loop. The method would return either n or 0.</p>
+          </feedback>
+        </choice>
+      </choices>
+    </activity>
+  </subsection>
+
 </section>
